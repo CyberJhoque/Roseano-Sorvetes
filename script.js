@@ -43,12 +43,13 @@ document.querySelectorAll(".item-pedido").forEach(function (caixa) {
 });
 
 document.getElementById("enviar-pedido").addEventListener("click", function () {
-    let mensaguem = "Olá, quero fazer um pedido na Roseano Sorvetes:\n";
-    let total = 0;
-    document.querySelectorAll(".item-predido:checked").forEach(function (caixa) {
-        mensaguem = mensaguem + "- " + texto + "\n";
-        total = total + Number(caixa.value);
-});
-mensaguem = mensaguem + "total: R$ " + total.toFixed(2).replace(".", ",");
-window.open("https://wa.me/5589981359393?text=" + encodeURIComponent(mensaguem));
+  let mensaguem = "Olá, quero fazer um pedido na Roseano Sorvetes:\n";
+  let total = 0;
+  document.querySelectorAll(".item-pedido:checked").forEach(function (caixa) {
+    const texto = caixa.parentElement.textContent.trim();
+    mensaguem = mensaguem + "- " + texto + "\n";
+    total = total + Number(caixa.value);
+  });
+  mensaguem = mensaguem + "total: R$ " + total.toFixed(2).replace(".", ",");
+  window.open("https://wa.me/5589981359393?text=" + encodeURIComponent(mensaguem));
 });
